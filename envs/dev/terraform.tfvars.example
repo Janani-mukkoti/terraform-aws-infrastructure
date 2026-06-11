@@ -1,0 +1,24 @@
+# Example variable values for the dev environment.
+# Copy to terraform.tfvars and adjust as needed:
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# NOTE: terraform.tfvars is gitignored so you never commit environment-specific
+# values. Never put secrets here — pass credentials via the environment.
+
+region   = "us-east-1"
+project  = "portfolio-infra"
+environment = "dev"
+
+vpc_cidr           = "10.0.0.0/16"
+az_count           = 2
+single_nat_gateway = true
+
+instance_type = "t3.micro"
+
+# Restrict SSH to your own IP for real use, e.g. "203.0.113.10/32".
+# Defaults to the VPC CIDR (no public SSH) when omitted.
+ssh_ingress_cidr = "10.0.0.0/16"
+
+extra_tags = {
+  Owner = "janani"
+}

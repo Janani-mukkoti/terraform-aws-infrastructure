@@ -1,0 +1,21 @@
+flowchart TB
+    subgraph AWS["AWS Region (us-east-1)"]
+        subgraph VPC["VPC 10.0.0.0/16"]
+            IGW["Internet Gateway"]
+            subgraph Public["Public Subnet(s)"]
+                NAT["NAT Gateway"]
+            end
+            subgraph Private["Private Subnet(s)"]
+                EC2["EC2 Instance<br/>(Amazon Linux 2023)"]
+            end
+            SG["Security Groups<br/>(ingress/egress rules)"]
+        end
+        S3["S3 Bucket<br/>(versioned, encrypted, private)"]
+    end
+
+    Internet(("Internet")) --> IGW
+    IGW --> Public
+    NAT --> IGW
+    Private --> NAT
+    SG -. protects .-> EC2
+    EC2 -. reads/writes .-> S3
