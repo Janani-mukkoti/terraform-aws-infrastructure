@@ -55,14 +55,6 @@ docs/                 # Architecture, deployment, module & usage docs
 diagrams/             # Mermaid source for the architecture diagram
 ```
 
-## Prerequisites
-- [Terraform](https://developer.hashicorp.com/terraform/install) `>= 1.5`
-- An AWS account and credentials with permission to manage VPC/EC2/S3/IAM
-- AWS credentials available to Terraform via one of:
-  - environment variables (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, optional `AWS_SESSION_TOKEN`)
-  - a named profile (`AWS_PROFILE`) / AWS SSO
-  - GitHub Actions OIDC (for CI)
-
 ## Deploy / Run
 > All commands run from `envs/dev`.
 
@@ -109,27 +101,8 @@ This removes every resource created by the configuration. If the S3 bucket
 contains objects, set `force_destroy = true` on the `s3` module (or empty the
 bucket first) before destroying.
 
-## Cost notes
-- **NAT Gateway** is the main cost driver (hourly charge + per-GB data
-  processing). The dev environment uses a single shared NAT gateway
-  (`single_nat_gateway = true`). Set `enable_nat_gateway = false` if private
-  subnets do not need outbound internet access.
-- **EC2** defaults to `t3.micro` (Free Tier eligible in many accounts).
-- **S3** charges for storage and requests; versioning retains old object
-  versions (a lifecycle rule expires them after 90 days).
-- **Always run `terraform destroy`** when you are done to avoid ongoing charges.
-- This repository is **build-only** — nothing here provisions live resources
-  until *you* run `terraform apply` with your own credentials.
 
-## Documentation
-- [`docs/architecture.md`](docs/architecture.md) — design and component overview
-- [`docs/deployment.md`](docs/deployment.md) — detailed deploy/teardown guide
-- [`docs/modules.md`](docs/modules.md) — module catalog (inputs/outputs)
-- [`docs/usage.md`](docs/usage.md) — composing the modules in new environments
-- Each module has its own `README.md` under `modules/<name>/`.
 
-## Resume bullet
-> Provisioned enterprise AWS infrastructure using Terraform modules and automated deployments through GitHub Actions.
 
 ## License
 [MIT](LICENSE) © 2026 Janani Mukkoti
